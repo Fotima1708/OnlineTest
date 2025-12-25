@@ -1,0 +1,111 @@
+﻿@model List<OnlineTest.Models.Question>
+@{
+    ViewData["Title"] = "Take Test";
+    var test = ViewBag.Test as OnlineTest.Models.Test;
+}
+
+<div class="container my-4">
+
+    <!-- Test Header -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">@test.Title</h2>
+        <p class="text-muted mb-1">@test.Subject</p>
+        <span class="badge bg-secondary">Teacher: @test.TeacherName</span>
+    </div>
+
+    <form asp-action="SubmitTest" method="post">
+        <input type="hidden" name="testId" value="@test.Id" />
+
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var question = Model[i];
+            <div class="card shadow-sm mb-4 question-card">
+                <div class="card-header bg-light">
+                    <strong class="text-primary">
+                        Question @(i + 1)
+                    </strong>
+                </div>
+
+                <div class="card-body">
+                    <p class="fw-semibold mb-3">@question.QuestionText</p>
+
+                    <div class="form-check option-item">
+                        <input class="form-check-input" type="radio"
+                               name="answers[@question.Id]"
+                               id="q@(question.Id)_a" value="A">
+                        <label class="form-check-label" for="q@(question.Id)_a">
+                            A) @question.OptionA
+                        </label>
+                    </div>
+
+                    <div class="form-check option-item">
+                        <input class="form-check-input" type="radio"
+                               name="answers[@question.Id]"
+                               id="q@(question.Id)_b" value="B">
+                        <label class="form-check-label" for="q@(question.Id)_b">
+                            B) @question.OptionB
+                        </label>
+                    </div>
+
+                    <div class="form-check option-item">
+                        <input class="form-check-input" type="radio"
+                               name="answers[@question.Id]"
+                               id="q@(question.Id)_c" value="C">
+                        <label class="form-check-label" for="q@(question.Id)_c">
+                            C) @question.OptionC
+                        </label>
+                    </div>
+
+                    <div class="form-check option-item">
+                        <input class="form-check-input" type="radio"
+                               name="answers[@question.Id]"
+                               id="q@(question.Id)_d" value="D">
+                        <label class="form-check-label" for="q@(question.Id)_d">
+                            D) @question.OptionD
+                        </label>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Submit Button -->
+        <div class="text-center mt-5">
+            <button type="submit" class="btn btn-success btn-lg px-5">
+                Submit Test
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .question-card {
+        border-radius: 12px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .option-item {
+        padding: 10px 12px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .option-item:hover {
+        background-color: #f8f9fa;
+    }
+
+    .form-check-input {
+        cursor: pointer;
+    }
+
+    .form-check-label {
+        cursor: pointer;
+        margin-left: 6px;
+    }
+</style>

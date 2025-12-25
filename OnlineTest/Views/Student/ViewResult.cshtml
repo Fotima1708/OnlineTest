@@ -1,0 +1,68 @@
+﻿@model OnlineTest.Models.TestResult
+@{
+    ViewData["Title"] = "Test Result";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg result-card text-center p-4">
+
+        <!-- Header -->
+        <div class="mb-3">
+            <div class="result-icon mb-2">
+                🎉
+            </div>
+            <h2 class="fw-bold">Test Completed</h2>
+            <p class="text-muted">Here is your performance summary</p>
+        </div>
+
+        <!-- Score -->
+        <div class="score-box my-4">
+            <h1 class="fw-bold text-success">
+                @Model.Score / @Model.TotalQuestions
+            </h1>
+            <p class="mb-1 text-muted">Correct Answers</p>
+            <span class="badge bg-success fs-6">
+                @((Model.Score * 100) / Model.TotalQuestions)%
+            </span>
+        </div>
+
+        <!-- Info -->
+        <div class="info-box mb-4">
+            <p class="mb-1">
+                <strong>Submitted:</strong>
+                @Model.SubmittedAt.ToString("dd/MM/yyyy HH:mm")
+            </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="d-grid gap-2">
+            <a asp-action="Dashboard" class="btn btn-primary btn-lg">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .result-card {
+        max-width: 420px;
+        border-radius: 16px;
+        background: #ffffff;
+    }
+
+    .result-icon {
+        font-size: 48px;
+    }
+
+    .score-box {
+        background: linear-gradient(135deg, #e9f7ef, #f6fffa);
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .info-box {
+        font-size: 14px;
+        color: #6c757d;
+    }
+</style>

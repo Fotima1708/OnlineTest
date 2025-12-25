@@ -1,0 +1,104 @@
+﻿@model List<OnlineTest.Models.Test>
+@{
+    ViewData["Title"] = "Teacher Dashboard";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>My Tests</h2>
+
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    @TempData["Message"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show">
+                    @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-3">
+                <a asp-action="CreateTest" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Create New Test
+                </a>
+            </div>
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Subject</th>
+                                <th>Created</th>
+                                <th>Questions</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var test in Model)
+                            {
+                                <tr>
+                                    <td>@test.Id</td>
+                                    <td>@test.Title</td>
+                                    <td>@test.Subject</td>
+                                    <td>@test.CreatedAt.ToString("dd/MM/yyyy")</td>
+                                    <td>
+                                        @{
+                                            var questionCount = ViewBag.QuestionCounts != null ?
+                                            ViewBag.QuestionCounts[test.Id] : 0;
+                                        }
+                                        <span class="badge bg-info">@questionCount</span>
+                                    </td>
+                                    <td>
+                                        @if (test.IsActive)
+                                        {
+                                            <span class="badge bg-success">Published</span>
+                                            <br />
+                                            <small class="text-muted">@test.PublishedAt?.ToString("dd/MM/yyyy")</small>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning">Draft</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a asp-action="AddQuestions" asp-route-testId="@test.Id"
+                                           class="btn btn-sm btn-info">
+                                            <i class="bi bi-question-circle"></i> Questions
+                                        </a>
+                                        @if (!test.IsActive)
+                                        {
+                                            <a asp-action="PublishTest" asp-route-testId="@test.Id"
+                                               class="btn btn-sm btn-success"
+                                               onclick="return confirm('Publish this test? Students will see it.')">
+                                                <i class="bi bi-check-circle"></i> Publish
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> You haven't created any tests yet.
+                    <a asp-action="CreateTest">Create your first test</a>.
+                </div>
+            }
+        </div>
+    </div>
+</div>
